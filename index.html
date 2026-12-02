@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Tasya Devita Sari — Kartu Ulang Tahun</title>
+
+  <!-- Google Fonts: Newsreader, Plus Jakarta Sans, Caveat, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        borderRadius: {
+          'none': '0px',
+          'inner': '4px',
+          'media': '6px',
+          'DEFAULT': '8px',
+          'card': '8px',
+          'full': '9999px'
+        },
+        extend: {
+          colors: {
+            canvas: '#FAF3EC',
+            paper: '#FFFDFB',
+            parchment: '#F3E7DC',
+            ink: '#2B1E1B',
+            muted: '#6E5852',
+            crimson: '#E03A52',
+            crimsonDark: '#BF2B41',
+            crimsonTint: '#FCECEF',
+            ochre: '#D49B27',
+            ochreTint: '#FBF3E1',
+            rule: '#DFCFC3'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['IBM Plex Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --radius: 8px;
+      --bg-canvas: #FAF3EC;
+      --bg-paper: #FFFDFB;
+      --bg-parchment: #F3E7DC;
+      --text-ink: #2B1E1B;
+      --text-muted: #6E5852;
+      --accent-crimson: #E03A52;
+      --accent-ochre: #D49B27;
+      --border-rule: #DFCFC3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Consistent 8px Radius & Crisp 3px Offset Stationery Elevation */
+    .stationery-box {
+      background-color: #FFFDFB;
+      border: 1px solid #DFCFC3;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 #DFCFC3;
+    }
+
+    .btn-primary-8 {
+      background-color: #E03A52;
+      color: #FFFDFB;
+      border: 1px solid #2B1E1B;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 #2B1E1B;
+      transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    }
+
+    .btn-primary-8:hover {
+      background-color: #BF2B41;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #2B1E1B;
+    }
+
+    .btn-primary-8:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #2B1E1B;
+    }
+
+    .btn-secondary-8 {
+      background-color: #FFFDFB;
+      color: #2B1E1B;
+      border: 1px solid #DFCFC3;
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 #DFCFC3;
+      transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-secondary-8:hover {
+      background-color: #F3E7DC;
+      border-color: #2B1E1B;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #DFCFC3;
+    }
+
+    .btn-secondary-8:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #DFCFC3;
+    }
+
+    /* =========================================================================
+       FULL-SCREEN INTERACTIVE ENVELOPE GATE (8PX RADIUS, 3D FLAP OPENING)
+    ========================================================================= */
+    .envelope-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background-color: #FAF3EC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 550ms ease, visibility 550ms ease, transform 550ms ease;
+    }
+
+    .envelope-gate.is-dismissed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-16px);
+    }
+
+    .envelope-perspective {
+      perspective: 1200px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .envelope-shell {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      background-color: #F3E7DC;
+      border: 1px solid #DFCFC3;
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 #DFCFC3;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .envelope-shell:hover:not(.is-opening) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #DFCFC3;
+    }
+
+    /* Inner Letter Card Rising Out of the Envelope */
+    .envelope-letter-sheet {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 26px;
+      height: 250px;
+      background-color: #FFFDFB;
+      border: 1px solid #DFCFC3;
+      border-radius: 8px;
+      padding: 20px 22px;
+      z-index: 2;
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .envelope-shell.is-opening .envelope-letter-sheet {
+      transform: translateY(-115px);
+    }
+
+    /* Envelope Front Pocket (Clean Geometric Fold Lines) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 8px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Top Triangular Flap with 3D RotateX */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 185px;
+      z-index: 4;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 560ms cubic-bezier(0.34, 1.2, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .envelope-shell.is-opening .envelope-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Circular Coral-Red Wax Seal ("BUKA") */
+    .wax-seal-btn {
+      position: absolute;
+      left: 50%;
+      top: 168px;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      background-color: #E03A52;
+      color: #FFFDFB;
+      border: 2px solid #2B1E1B;
+      box-shadow: 3px 3px 0 #2B1E1B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 180ms ease, opacity 260ms ease, box-shadow 180ms ease;
+    }
+
+    .envelope-shell:hover .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow: 4px 4px 0 #2B1E1B;
+    }
+
+    .envelope-shell.is-opening .wax-seal-btn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+      pointer-events: none;
+    }
+
+    /* Main Content Reveal Transition */
+    .main-card-stage {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .main-card-stage.is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Candle Flame & Smoke Animation (Solid Colors Only, Zero Blur/Glow) */
+    @keyframes candleFlicker {
+      0%, 100% { transform: scaleY(1) rotate(-2deg); }
+      45% { transform: scaleY(1.08) rotate(2.5deg); }
+      80% { transform: scaleY(0.95) rotate(-1.5deg); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-20px) scale(1.3); }
+    }
+
+    .flame-outer {
+      width: 12px;
+      height: 20px;
+      background-color: #E03A52;
+      border: 1px solid #2B1E1B;
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      transform-origin: bottom center;
+      animation: candleFlicker 1.15s infinite ease-in-out;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 2px;
+    }
+
+    .flame-core {
+      width: 6px;
+      height: 11px;
+      background-color: #D49B27;
+      border-radius: 50%;
+    }
+
+    .smoke-trail {
+      width: 10px;
+      height: 16px;
+      animation: smokeRise 900ms ease-out forwards;
+    }
+
+    /* Vinyl Disc Rotation */
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spin {
+      animation: spinDisc 10s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Crisp 8px Range Scrubber */
+    input[type="range"].crisp-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background-color: #F3E7DC;
+      border: 1px solid #DFCFC3;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    input[type="range"].crisp-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background-color: #E03A52;
+      border: 1px solid #2B1E1B;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    input[type="range"].crisp-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      background-color: #E03A52;
+      border: 1px solid #2B1E1B;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Accordion Message Reveal */
+    .message-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 240ms ease;
+    }
+
+    .message-card.is-open .message-drawer {
+      grid-template-rows: 1fr;
+    }
+
+    .message-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Photo Frame Hover */
+    .photo-card {
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .photo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #DFCFC3;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-canvas text-ink selection:bg-crimsonTint selection:text-crimson overflow-hidden">
+
+  <!-- PAPER CONFETTI OVERLAY CANVAS -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- =====================================================================
+       FULL-SCREEN ENVELOPE GATE (INITIAL ENTRANCE, NO NAVBAR)
+  ====================================================================== -->
+  <div id="envelopeGate" class="envelope-gate" role="region" aria-label="Amplop Ucapan Ulang Tahun">
+    <div class="envelope-perspective">
+
+      <!-- Top Envelope Caption -->
+      <div class="flex items-center justify-between mb-3 px-1">
+        <span class="font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
+          KIRIMAN KHUSUS &bull; EDISI SPESIAL
+        </span>
+        <span class="font-hand text-xl text-crimson font-bold">
+          Ketuk segel untuk membuka
+        </span>
+      </div>
+
+      <!-- Large 8px Stationery Envelope -->
+      <div
+        id="envelopeShell"
+        class="envelope-shell"
+        onclick="openEnvelopeSequence()"
+        role="button"
+        tabindex="0"
+        aria-label="Buka amplop ucapan untuk Tasya Devita Sari"
+      >
+        <!-- Inner Letter Preview Sheet (Rises upward on click) -->
+        <div class="envelope-letter-sheet">
+          <div class="flex items-center justify-between border-b border-rule pb-2">
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-crimson">
+              KARTU UCAPAN ULANG TAHUN
+            </span>
+            <span class="font-mono text-[10px] text-muted uppercase">EDISI SPESIAL</span>
+          </div>
+          <div class="my-auto py-2">
+            <p class="font-serif font-semibold text-xl sm:text-2xl text-ink leading-snug">
+              Selamat Ulang Tahun, Tasya Devita Sari
+            </p>
+            <p class="text-xs sm:text-sm text-muted mt-1.5">
+              &ldquo;Tumbuh berkembang lah kamu dengan orang yang kamu cintai.&rdquo;
+            </p>
+          </div>
+          <div class="border-t border-rule pt-2 flex items-center justify-between">
+            <span class="font-mono text-[10px] text-muted">MEMBUKA LEMBARAN...</span>
+            <span class="font-hand text-lg text-crimson font-bold">Untukmu</span>
+          </div>
+        </div>
+
+        <!-- Envelope Front Pocket SVG (Crisp Geometric Fold Lines) -->
+        <div class="envelope-pocket">
+          <svg viewBox="0 0 520 330" preserveAspectRatio="none" class="w-full h-full block" aria-hidden="true">
+            <!-- Left Fold -->
+            <polygon points="0,0 260,175 0,330" fill="#EFE0D3" stroke="#DFCFC3" stroke-width="1.2"/>
+            <!-- Right Fold -->
+            <polygon points="520,0 260,175 520,330" fill="#EFE0D3" stroke="#DFCFC3" stroke-width="1.2"/>
+            <!-- Bottom Pocket Fold -->
+            <polygon points="0,330 260,158 520,330" fill="#FFFDFB" stroke="#DFCFC3" stroke-width="1.2"/>
+          </svg>
+
+          <!-- Recipient & Date Stamp Printed on Pocket -->
+          <div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-2">
+            <div class="px-3 py-2 rounded-[8px] bg-canvas border border-rule">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-muted">
+                UNTUK:
+              </span>
+              <span class="font-serif font-semibold text-base sm:text-lg text-ink tracking-tight">
+                TASYA DEVITA SARI
+              </span>
+            </div>
+
+            <div class="px-3 py-2 rounded-[8px] bg-ochreTint border border-rule text-right">
+              <span class="block font-mono text-[10px] uppercase tracking-wider text-muted">
+                EDISI
+              </span>
+              <span class="font-mono text-xs sm:text-sm font-semibold text-ink uppercase">
+                SPESIAL
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Triangular Envelope Flap (3D RotateX) -->
+        <div class="envelope-top-flap">
+          <svg viewBox="0 0 520 185" preserveAspectRatio="none" class="w-full h-full block" aria-hidden="true">
+            <polygon points="0,0 520,0 260,178" fill="#F6ECE2" stroke="#DFCFC3" stroke-width="1.4"/>
+          </svg>
+        </div>
+
+        <!-- Circular Coral-Red Wax Seal ("BUKA") -->
+        <button
+          type="button"
+          onclick="event.stopPropagation(); openEnvelopeSequence();"
+          class="wax-seal-btn"
+          aria-label="Segel BUKA Amplop"
+        >
+          <span class="w-14 h-14 rounded-full border border-paper/60 flex items-center justify-center">
+            <span class="font-mono text-xs font-semibold tracking-widest text-paper">
+              BUKA
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Subtle Helper Text Below Envelope -->
+      <p class="text-center font-mono text-[11px] text-muted mt-4">
+        Klik segel <strong class="text-ink font-semibold">BUKA</strong> atau badan amplop untuk membaca ucapan &amp; memutar lagu
+      </p>
+
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN BIRTHDAY CARD CONTENT (REVEALED AFTER ENVELOPE OPENS, NO NAVBAR)
+  ====================================================================== -->
+  <main id="mainCardStage" class="main-card-stage flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-16 sm:space-y-20">
+
+    <!-- ===================================================================
+         SECTION 1: HERO & INTERACTIVE BIRTHDAY CAKE (SPLIT 2 COLUMNS)
+    ==================================================================== -->
+    <section id="heroSection">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Left Column: Editorial Headline, Warm Intro & 8px Action Buttons -->
+        <div class="lg:col-span-6 space-y-5">
+          <h1 class="font-serif font-semibold text-4xl sm:text-5xl text-ink tracking-[-0.02em] leading-[1.12]">
+            Selamat Ulang Tahun, Tasya Devita Sari
+          </h1>
+
+          <p class="text-muted text-base sm:text-[17px] leading-relaxed">
+            Sebuah kartu ucapan interaktif yang dirangkai khusus untuk menandai hari lahirmu. Tiup tiga lilin di atas kue ulang tahunmu untuk merayakan hari istimewa ini ditemani lagu <span class="text-ink font-semibold">&ldquo;Kekal — Nadin Amizah&rdquo;</span>.
+          </p>
+
+          <div class="pt-1 flex flex-wrap items-center gap-3.5">
+            <button
+              id="blowCandlesBtn"
+              type="button"
+              onclick="blowAllCandles()"
+              class="btn-primary-8 px-5 py-3 font-semibold text-sm cursor-pointer"
+            >
+              Tiup Semua Lilin
+            </button>
+
+            <button
+              id="micTriggerBtn"
+              type="button"
+              onclick="startMicrophoneBlow()"
+              class="btn-secondary-8 px-5 py-3 font-semibold text-sm inline-flex items-center gap-2 cursor-pointer"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+              <span>Tiup via Mikrofon</span>
+            </button>
+          </div>
+
+          <p id="micStatusText" class="font-mono text-xs text-muted">
+            Tips: Ketuk langsung pada api lilin di kue atau gunakan tombol di atas.
+          </p>
+        </div>
+
+        <!-- Right Column: Interactive Birthday Cake Stage (8px Radius Box) -->
+        <div class="lg:col-span-6">
+          <div class="stationery-box p-6 sm:p-8 flex flex-col items-center text-center">
+
+            <!-- Stage Top Header -->
+            <div class="w-full flex items-center justify-between pb-4 mb-6 border-b border-rule">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-muted">
+                KUE ULANG TAHUN INTERAKTIF
+              </span>
+              <span id="candleCountBadge" class="px-2.5 py-1 rounded-[6px] bg-ochreTint border border-rule font-mono text-[11px] font-medium text-ink tabular-nums">
+                3 / 3 Lilin Menyala
+              </span>
+            </div>
+
+            <!-- Precision Two-Tier Stationery Birthday Cake -->
+            <div class="my-2 flex flex-col items-center select-none w-full">
+
+              <!-- 3 Interactive Candles -->
+              <div class="flex items-end justify-center gap-8 z-10 -mb-px">
+                <!-- Candle 1 -->
+                <button
+                  type="button"
+                  onclick="extinguishCandle(0)"
+                  aria-label="Tiup lilin pertama"
+                  class="flex flex-col items-center px-2 pt-2 cursor-pointer focus:outline-none"
+                >
+                  <div id="flame-0" class="flame-outer mb-1">
+                    <span class="flame-core"></span>
+                  </div>
+                  <div id="smoke-0" class="hidden smoke-trail mb-1">
+                    <svg viewBox="0 0 12 18" fill="none" stroke="#6E5852" stroke-width="1.4" stroke-linecap="round">
+                      <path d="M6 16 C3 12, 9 8, 5 2"/>
+                    </svg>
+                  </div>
+                  <div class="w-[1.5px] h-2 bg-ink"></div>
+                  <div class="w-3.5 h-11 rounded-t-[4px] bg-paper border border-ink overflow-hidden flex flex-col justify-evenly">
+                    <span class="w-full h-1.5 bg-crimson"></span>
+                    <span class="w-full h-1.5 bg-crimson"></span>
+                  </div>
+                </button>
+
+                <!-- Candle 2 (Center) -->
+                <button
+                  type="button"
+                  onclick="extinguishCandle(1)"
+                  aria-label="Tiup lilin kedua"
+                  class="flex flex-col items-center px-2 pt-2 cursor-pointer focus:outline-none"
+                >
+                  <div id="flame-1" class="flame-outer mb-1">
+                    <span class="flame-core"></span>
+                  </div>
+                  <div id="smoke-1" class="hidden smoke-trail mb-1">
+                    <svg viewBox="0 0 12 18" fill="none" stroke="#6E5852" stroke-width="1.4" stroke-linecap="round">
+                      <path d="M6 16 C9 11, 3 7, 7 2"/>
+                    </svg>
+                  </div>
+                  <div class="w-[1.5px] h-2 bg-ink"></div>
+                  <div class="w-3.5 rounded-t-[4px] bg-paper border border-ink overflow-hidden flex flex-col justify-evenly" style="height: 52px;">
+                    <span class="w-full h-1.5 bg-ochre"></span>
+                    <span class="w-full h-1.5 bg-ochre"></span>
+                  </div>
+                </button>
+
+                <!-- Candle 3 -->
+                <button
+                  type="button"
+                  onclick="extinguishCandle(2)"
+                  aria-label="Tiup lilin ketiga"
+                  class="flex flex-col items-center px-2 pt-2 cursor-pointer focus:outline-none"
+                >
+                  <div id="flame-2" class="flame-outer mb-1">
+                    <span class="flame-core"></span>
+                  </div>
+                  <div id="smoke-2" class="hidden smoke-trail mb-1">
+                    <svg viewBox="0 0 12 18" fill="none" stroke="#6E5852" stroke-width="1.4" stroke-linecap="round">
+                      <path d="M6 16 C4 12, 8 7, 5 2"/>
+                    </svg>
+                  </div>
+                  <div class="w-[1.5px] h-2 bg-ink"></div>
+                  <div class="w-3.5 h-11 rounded-t-[4px] bg-paper border border-ink overflow-hidden flex flex-col justify-evenly">
+                    <span class="w-full h-1.5 bg-crimson"></span>
+                    <span class="w-full h-1.5 bg-crimson"></span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Top Tier -->
+              <div class="w-48 h-16 rounded-t-[8px] bg-canvas border border-ink flex flex-col justify-between overflow-hidden">
+                <div class="w-full h-3.5 bg-crimson border-b border-ink"></div>
+                <div class="my-auto mx-auto px-3 py-0.5 rounded-[4px] bg-paper border border-ink font-mono text-xs font-semibold text-ink tracking-wider uppercase">
+                  TASYA
+                </div>
+                <div class="w-full h-1.5 bg-parchment"></div>
+              </div>
+
+              <!-- Bottom Tier -->
+              <div class="w-64 rounded-t-[8px] bg-paper border border-ink -mt-px flex flex-col justify-between overflow-hidden" style="height: 68px;">
+                <div class="w-full h-3 bg-ochre border-b border-ink"></div>
+                <div class="flex items-center justify-center gap-3.5 my-auto">
+                  <span class="w-2 h-2 rounded-[2px] bg-crimson border border-ink"></span>
+                  <span class="w-2 h-2 rounded-[2px] bg-ochre border border-ink"></span>
+                  <span class="w-2 h-2 rounded-[2px] bg-crimson border border-ink"></span>
+                  <span class="w-2 h-2 rounded-[2px] bg-ochre border border-ink"></span>
+                  <span class="w-2 h-2 rounded-[2px] bg-crimson border border-ink"></span>
+                </div>
+                <div class="w-full h-2.5 bg-parchment border-t border-rule"></div>
+              </div>
+
+              <!-- Cake Stand Base -->
+              <div class="h-2.5 rounded-[4px] bg-ink mt-0.5" style="width: 280px;"></div>
+              <div class="w-16 h-3.5 bg-parchment border-x border-ink"></div>
+              <div class="w-36 h-2 rounded-[4px] bg-ink"></div>
+            </div>
+
+            <!-- Cake Status Message -->
+            <p id="cakeStatusCaption" class="font-hand text-2xl text-muted mt-5">
+              Ketuk setiap nyala lilin untuk membuat permohonan...
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: AUDIO PLAYER ("KEKAL — NADIN AMIZAH") & BIRTHDAY LETTER
+    ==================================================================== -->
+    <section id="letterAudioSection" class="space-y-10">
+
+      <!-- Horizontal Audio Player Card (8px Radius) -->
+      <div class="stationery-box p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+          <!-- Left: Square 8px Vinyl Cover + Track Metadata -->
+          <div class="flex items-center gap-4 shrink-0">
+            <div class="w-14 h-14 rounded-[8px] bg-parchment border border-ink flex items-center justify-center shrink-0">
+              <div id="vinylRecord" class="w-10 h-10 rounded-full bg-ink flex items-center justify-center vinyl-spin vinyl-paused">
+                <div class="w-4 h-4 rounded-full bg-crimson border border-paper flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 rounded-full bg-paper"></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="font-serif font-semibold text-xl text-ink leading-tight">Kekal</h2>
+                <span id="audioModeBadge" class="px-2 py-0.5 rounded-[4px] bg-parchment border border-rule font-mono text-[10px] text-muted">
+                  SYNTH PIANO
+                </span>
+              </div>
+              <p class="text-sm text-muted">Nadin Amizah</p>
+            </div>
+          </div>
+
+          <!-- Center: Interactive Seekable Progress Bar & Tabular Time -->
+          <div class="flex-1 flex items-center gap-3 min-w-0">
+            <span id="audioCurrentTime" class="font-mono text-xs text-muted tabular-nums w-11 text-right shrink-0">
+              00:00
+            </span>
+            <input
+              id="audioSeekBar"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Progres lagu Kekal oleh Nadin Amizah"
+              class="w-full crisp-range"
+            >
+            <span id="audioTotalTime" class="font-mono text-xs text-muted tabular-nums w-11 shrink-0">
+              04:12
+            </span>
+          </div>
+
+          <!-- Right: Single 8px Play/Pause Button -->
+          <div class="flex items-center shrink-0">
+            <button
+              id="audioToggleBtn"
+              type="button"
+              onclick="toggleAudioPlayback()"
+              class="btn-primary-8 px-4 py-2.5 font-semibold text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            >
+              <svg id="audioPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+              </svg>
+              <span id="audioBtnLabel">Putar Lagu</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Main Stationery Birthday Letter Card (#FFFDFB, 8px Radius, 1px solid #DFCFC3) -->
+      <article class="stationery-box p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-rule">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 rounded-[6px] bg-crimsonTint border border-rule font-mono text-[11px] font-semibold text-crimson">
+              SURAT UCAPAN
+            </span>
+            <span class="font-mono text-xs text-muted uppercase">HARI ISTIMEWA</span>
+          </div>
+          <span class="font-hand text-2xl text-muted">Untuk Tasya Devita Sari</span>
+        </div>
+
+        <!-- Mandatory Quote Highlighted with Editorial Typography -->
+        <div class="p-5 sm:p-6 rounded-[8px] bg-canvas border border-rule mb-6">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-crimson mb-2">
+            DOA UTAMA DI HARI LAHIRMU
+          </p>
+          <blockquote class="font-serif font-semibold text-2xl sm:text-3xl text-ink leading-snug">
+            &ldquo;Tumbuh berkembang lah kamu dengan orang yang kamu cintai.&rdquo;
+          </blockquote>
+        </div>
+
+        <!-- Heartfelt Wishes Body -->
+        <div class="space-y-4 text-ink/90 text-[15px] sm:text-base leading-relaxed max-w-3xl">
+          <p>
+            Selamat ulang tahun, <strong class="font-semibold text-ink">Tasya Devita Sari</strong>. Di hari kelahiranmu ini, semoga kesehatan selalu menyertai langkahmu, ketenangan selalu menjaga hatimu, dan kebahagiaan hadir lewat hal-hal baik yang kamu temui setiap hari.
+          </p>
+          <p>
+            Semoga tahun baru usiamu memberi ruang yang luas untuk terus belajar, bertumbuh sesuai ritmemu sendiri, dan melangkah bersama orang-orang yang tulus menyayangi serta menghargai kehadiranmu.
+          </p>
+        </div>
+
+        <!-- Signature Footer (No Brand / No Date) -->
+        <div class="mt-8 pt-5 border-t border-rule flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="font-hand text-2xl text-ink leading-tight">Dengan doa terbaik,</p>
+            <p class="font-mono text-xs text-muted mt-1">Selamat Ulang Tahun</p>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: SYMMETRIC 4-PHOTO GALLERY (8PX CARDS, 6PX CONCENTRIC IMAGES)
+    ==================================================================== -->
+    <section id="gallerySection" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p class="font-hand text-2xl text-crimson font-bold">Arsip kenangan</p>
+          <h2 class="font-serif font-semibold text-3xl sm:text-4xl text-ink tracking-tight">
+            Potret Tasya Devita Sari
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-muted">
+          Klik foto untuk membuka tampilan penuh
+        </p>
+      </div>
+
+      <!-- 4 Symmetric Photo Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Photo 1: image_ae043f.jpg -->
+        <article
+          onclick="openLightbox(0)"
+          class="photo-card stationery-box p-3.5 flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-mono text-[11px] text-muted tabular-nums">01 / 04</span>
+              <span class="font-mono text-[11px] text-crimson uppercase">ARSIP</span>
+            </div>
+            <div class="aspect-square w-full rounded-[6px] bg-parchment border border-rule overflow-hidden">
+              <img
+                src="foto1.jpg"
+                alt="Empat ekspresi manis berhijab putih Tasya Devita Sari"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x600/F3E7DC/2B1E1B?text=FOTO+01+TASYA';"
+                class="w-full h-full object-cover"
+              >
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-rule">
+            <p class="font-medium text-sm text-ink leading-snug">
+              Empat ekspresi manis berhijab putih dengan senyum hangat.
+            </p>
+          </div>
+        </article>
+
+        <!-- Photo 2: WhatsApp Image 2026-11-03 at 19.39.20.jpeg -->
+        <article
+          onclick="openLightbox(1)"
+          class="photo-card stationery-box p-3.5 flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-mono text-[11px] text-muted tabular-nums">02 / 04</span>
+              <span class="font-mono text-[11px] text-crimson uppercase">ARSIP</span>
+            </div>
+            <div class="aspect-square w-full rounded-[6px] bg-parchment border border-rule overflow-hidden">
+              <img
+                src="foto2.jpg"
+                alt="Pose julur lidah ceria berlatar efek ledakan api"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x600/F3E7DC/2B1E1B?text=FOTO+02+TASYA';"
+                class="w-full h-full object-cover"
+              >
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-rule">
+            <p class="font-medium text-sm text-ink leading-snug">
+              Pose santai dan ceria di tengah latar ledakan dramatis.
+            </p>
+          </div>
+        </article>
+
+        <!-- Photo 3: WhatsApp Image 2026-11-03 at 19.20.20.jpeg -->
+        <article
+          onclick="openLightbox(2)"
+          class="photo-card stationery-box p-3.5 flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-mono text-[11px] text-muted tabular-nums">03 / 04</span>
+              <span class="font-mono text-[11px] text-crimson uppercase">ARSIP</span>
+            </div>
+            <div class="aspect-square w-full rounded-[6px] bg-parchment border border-rule overflow-hidden">
+              <img
+                src="foto3.jpg"
+                alt="Close-up ekspresi lucu berhijab putih Tasya Devita Sari"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x600/F3E7DC/2B1E1B?text=FOTO+03+TASYA';"
+                class="w-full h-full object-cover"
+              >
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-rule">
+            <p class="font-medium text-sm text-ink leading-snug">
+              Ekspresi lucu apa adanya yang selalu mencairkan suasana.
+            </p>
+          </div>
+        </article>
+
+        <!-- Photo 4: WhatsApp Image 2026-11-03 at 19.39.19.jpeg -->
+        <article
+          onclick="openLightbox(3)"
+          class="photo-card stationery-box p-3.5 flex flex-col justify-between cursor-pointer"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="font-mono text-[11px] text-muted tabular-nums">04 / 04</span>
+              <span class="font-mono text-[11px] text-crimson uppercase">ARSIP</span>
+            </div>
+            <div class="aspect-square w-full rounded-[6px] bg-parchment border border-rule overflow-hidden">
+              <img
+                src="foto4.jpg"
+                alt="Pose dua jari penuh semangat Tasya Devita Sari"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x600/F3E7DC/2B1E1B?text=FOTO+04+TASYA';"
+                class="w-full h-full object-cover"
+              >
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-rule">
+            <p class="font-medium text-sm text-ink leading-snug">
+              Pose dua jari penuh semangat menyambut usia baru.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: 3 SHORT MESSAGE CARDS & WISH BOX (ALL 8PX)
+    ==================================================================== -->
+    <section id="notesAndWishesSection" class="space-y-6">
+      <div>
+        <p class="font-hand text-2xl text-crimson font-bold">Catatan &amp; harapan</p>
+        <h2 class="font-serif font-semibold text-3xl text-ink tracking-tight">
+          Tiga Pesan Singkat &amp; Kotak Harapan Ulang Tahun
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 7 Cols: 3 Interactive Message Cards (8px Radius) -->
+        <div class="lg:col-span-7 space-y-3.5">
+
+          <!-- Message Card 1 -->
+          <div class="message-card stationery-box overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleMessageCard(this)"
+              class="w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-canvas transition-colors"
+            >
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">CATATAN 01</span>
+                <span class="font-semibold text-base text-ink">Untuk Hari Ini</span>
+              </div>
+              <span class="msg-toggle-label px-2.5 py-1 rounded-[6px] bg-parchment border border-rule font-mono text-[11px] text-ink shrink-0">
+                Buka Pesan
+              </span>
+            </button>
+            <div class="message-drawer">
+              <div class="message-drawer-inner">
+                <div class="px-5 pb-5 pt-3 border-t border-rule bg-canvas text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+                  Semoga hari ini dipenuhi rasa syukur yang tenang. Rayakan dirimu sendiri, nikmati setiap ucapan baik yang datang, dan jangan lupa tersenyum selebar mungkin.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message Card 2 -->
+          <div class="message-card stationery-box overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleMessageCard(this)"
+              class="w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-canvas transition-colors"
+            >
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">CATATAN 02</span>
+                <span class="font-semibold text-base text-ink">Untuk Dirimu</span>
+              </div>
+              <span class="msg-toggle-label px-2.5 py-1 rounded-[6px] bg-parchment border border-rule font-mono text-[11px] text-ink shrink-0">
+                Buka Pesan
+              </span>
+            </button>
+            <div class="message-drawer">
+              <div class="message-drawer-inner">
+                <div class="px-5 pb-5 pt-3 border-t border-rule bg-canvas text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+                  Tumbuh berkembang lah kamu dengan orang yang kamu cintai. Semoga kamu selalu dikelilingi keluarga, sahabat, dan orang-orang yang menjaga hatimu tetap hangat.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message Card 3 -->
+          <div class="message-card stationery-box overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleMessageCard(this)"
+              class="w-full p-4 sm:p-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-canvas transition-colors"
+            >
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">CATATAN 03</span>
+                <span class="font-semibold text-base text-ink">Untuk Tahun Baru Usiamu</span>
+              </div>
+              <span class="msg-toggle-label px-2.5 py-1 rounded-[6px] bg-parchment border border-rule font-mono text-[11px] text-ink shrink-0">
+                Buka Pesan
+              </span>
+            </button>
+            <div class="message-drawer">
+              <div class="message-drawer-inner">
+                <div class="px-5 pb-5 pt-3 border-t border-rule bg-canvas text-sm sm:text-[15px] text-ink/90 leading-relaxed">
+                  Semoga langkah-langkahmu di tahun baru ini diberi kemudahan, kesehatan yang prima, serta keberanian untuk mewujudkan hal-hal baik yang kamu impikan.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 5 Cols: Wish Box Form (8px Radius, Saved to localStorage) -->
+        <div class="lg:col-span-5 stationery-box p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-rule pb-3">
+            <div>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-muted block">KOTAK HARAPAN ULANG TAHUN</span>
+              <h3 class="font-serif font-semibold text-xl text-ink">Tulis Harapanmu, Tasya</h3>
+            </div>
+            <span id="wishCounterBadge" class="px-2.5 py-1 rounded-[6px] bg-parchment border border-rule font-mono text-[11px] text-muted tabular-nums">
+              1 Harapan
+            </span>
+          </div>
+
+          <form id="wishBoxForm" class="space-y-3">
+            <textarea
+              id="wishTextarea"
+              rows="3"
+              placeholder="Tuliskan doa atau harapan terbaikmu di usia baru..."
+              class="w-full rounded-[8px] bg-canvas border border-rule px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink resize-none"
+            ></textarea>
+            <button
+              type="submit"
+              class="btn-primary-8 w-full py-2.5 px-4 font-semibold text-sm cursor-pointer"
+            >
+              Simpan Harapan
+            </button>
+          </form>
+
+          <div id="wishItemsContainer" class="space-y-2.5 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       SIMPLE CLOSING FOOTER (NO LOGO, NO BRAND, 1PX TOP BORDER)
+  ====================================================================== -->
+  <footer class="border-t border-rule bg-parchment/60 mt-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-mono text-xs text-muted text-center sm:text-left">
+        Ditulis khusus untuk Tasya Devita Sari
+      </p>
+
+      <button
+        type="button"
+        onclick="closeEnvelopeBack()"
+        class="btn-secondary-8 px-3.5 py-2 font-mono text-xs font-medium cursor-pointer"
+      >
+        Tutup Amplop Kembali
+      </button>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LIGHTBOX MODAL (8PX RADIUS, CONCENTRIC 6PX IMAGE, PREV/NEXT/CLOSE)
+  ====================================================================== -->
+  <div
+    id="lightboxModal"
+    role="dialog"
+    aria-modal="true"
+    class="fixed inset-0 z-50 hidden bg-ink/75 p-4 flex items-center justify-center"
+    onclick="if(event.target === this) closeLightbox()"
+  >
+    <div class="stationery-box max-w-2xl w-full overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-rule bg-canvas flex items-center justify-between">
+        <span id="lightboxIndexLabel" class="font-mono text-xs font-medium text-muted tabular-nums">
+          FOTO 01 / 04 &bull; ARSIP KENANGAN
+        </span>
+        <button
+          type="button"
+          onclick="closeLightbox()"
+          class="btn-secondary-8 px-3 py-1 font-mono text-xs font-medium cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-7 bg-parchment/50 border-b md:border-b-0 md:border-r border-rule p-4 flex items-center justify-center">
+          <img
+            id="lightboxPhoto"
+            src=""
+            alt=""
+            class="max-h-[54vh] w-auto object-contain rounded-[6px] border border-rule bg-paper"
+          >
+        </div>
+
+        <div class="md:col-span-5 p-6 flex flex-col justify-between gap-5">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-[4px] bg-crimsonTint border border-rule font-mono text-[10px] font-semibold text-crimson mb-2">
+              KENANGAN ULANG TAHUN
+            </span>
+            <h3 id="lightboxHeading" class="font-serif font-semibold text-xl text-ink leading-snug mb-2.5"></h3>
+            <p id="lightboxCaption" class="text-sm text-muted leading-relaxed"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-rule">
+            <button
+              type="button"
+              onclick="stepLightbox(-1)"
+              class="btn-secondary-8 py-2 px-3 font-mono text-xs font-medium cursor-pointer"
+            >
+              Sebelumnya
+            </button>
+            <button
+              type="button"
+              onclick="stepLightbox(1)"
+              class="btn-primary-8 py-2 px-3 font-mono text-xs font-medium cursor-pointer"
+            >
+              Berikutnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN AUDIO ELEMENT -->
+  <audio id="kekalAudioElement" src="kekal.mp3" loop preload="metadata"></audio>
+
+  <script>
+    /* =========================================================================
+       0. INTERACTIVE ENVELOPE GATE SEQUENCE
+    ========================================================================= */
+    let envelopeOpened = false;
+
+    function openEnvelopeSequence() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      const shell = document.getElementById('envelopeShell');
+      const gate = document.getElementById('envelopeGate');
+      const stage = document.getElementById('mainCardStage');
+
+      // Step 1: Rotate flap upward & slide inner card out
+      shell.classList.add('is-opening');
+
+      // Step 2: Launch solid paper confetti & begin "Kekal — Nadin Amizah" playback
+      setTimeout(() => {
+        launchSolidPaperConfetti();
+        if (!isPlayingAudio) {
+          startAudioPlayback();
+        }
+      }, 320);
+
+      // Step 3: Transition smoothly into the full birthday card content
+      setTimeout(() => {
+        gate.classList.add('is-dismissed');
+        document.body.classList.remove('overflow-hidden');
+        stage.classList.add('is-revealed');
+      }, 920);
+    }
+
+    function closeEnvelopeBack() {
+      envelopeOpened = false;
+      const shell = document.getElementById('envelopeShell');
+      const gate = document.getElementById('envelopeGate');
+      const stage = document.getElementById('mainCardStage');
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      stage.classList.remove('is-revealed');
+      shell.classList.remove('is-opening');
+      gate.classList.remove('is-dismissed');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    document.getElementById('envelopeShell').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelopeSequence();
+      }
+    });
+
+    /* =========================================================================
+       1. INTERACTIVE BIRTHDAY CAKE, MIC BLOW & SOLID PAPER CONFETTI
+    ========================================================================= */
+    const candleStates = [true, true, true];
+    let celebrationTriggered = false;
+    let micStream = null;
+    let micRaf = null;
+
+    function extinguishCandle(index) {
+      if (!candleStates[index]) return;
+      candleStates[index] = false;
+
+      const flame = document.getElementById('flame-' + index);
+      const smoke = document.getElementById('smoke-' + index);
+      if (flame) flame.classList.add('hidden');
+      if (smoke) {
+        smoke.classList.remove('hidden');
+        setTimeout(() => smoke.classList.add('hidden'), 900);
+      }
+
+      updateCakeStatus();
+    }
+
+    function blowAllCandles() {
+      candleStates.forEach((isLit, idx) => {
+        if (isLit) extinguishCandle(idx);
+      });
+    }
+
+    function updateCakeStatus() {
+      const remaining = candleStates.filter(Boolean).length;
+      const badge = document.getElementById('candleCountBadge');
+      const caption = document.getElementById('cakeStatusCaption');
+
+      if (remaining > 0) {
+        badge.textContent = remaining + ' / 3 Lilin Menyala';
+      } else {
+        badge.textContent = '0 / 3 Lilin Menyala';
+        caption.textContent = 'Semua lilin padam. Selamat ulang tahun, Tasya.';
+        caption.classList.remove('text-muted');
+        caption.classList.add('text-crimson');
+
+        if (!celebrationTriggered) {
+          celebrationTriggered = true;
+          stopMicrophoneBlow();
+          launchSolidPaperConfetti();
+          if (!isPlayingAudio) {
+            startAudioPlayback();
+          }
+        }
+      }
+    }
+
+    async function startMicrophoneBlow() {
+      const statusEl = document.getElementById('micStatusText');
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        statusEl.textContent = 'Mikrofon aktif — tiup lembut ke arah mikrofon perangkatmu.';
+        statusEl.classList.remove('text-muted');
+        statusEl.classList.add('text-crimson');
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioCtx();
+        const source = audioCtx.createMediaStreamSource(micStream);
+        const analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        source.connect(analyser);
+
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+        function detectBlow() {
+          if (!micStream) return;
+          analyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+          const average = sum / dataArray.length;
+
+          if (average > 45) {
+            blowAllCandles();
+            audioCtx.close();
+            return;
+          }
+          micRaf = requestAnimationFrame(detectBlow);
+        }
+        detectBlow();
+      } catch (err) {
+        statusEl.textContent = 'Akses mikrofon tidak tersedia — ketuk api lilin atau tombol "Tiup Lilin Sekarang".';
+      }
+    }
+
+    function stopMicrophoneBlow() {
+      if (micRaf) cancelAnimationFrame(micRaf);
+      if (micStream) {
+        micStream.getTracks().forEach((track) => track.stop());
+        micStream = null;
+      }
+    }
+
+    function launchSolidPaperConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const palette = ['#E03A52', '#D49B27', '#2B1E1B', '#FCECEF', '#FFFDFB'];
+      const slips = [];
+
+      for (let i = 0; i < 90; i++) {
+        slips.push({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 280,
+          y: canvas.height * 0.35,
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -5 - Math.random() * 8,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          fill: palette[i % palette.length]
+        });
+      }
+
+      let frame = 0;
+      function renderConfetti() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        slips.forEach((s) => {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.26;
+          s.vx *= 0.99;
+          s.rot += s.vRot;
+
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.rot);
+          ctx.fillStyle = s.fill;
+          ctx.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+          ctx.restore();
+        });
+
+        if (frame < 150) {
+          requestAnimationFrame(renderConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      renderConfetti();
+    }
+
+    /* =========================================================================
+       2. AUDIO PLAYER ("KEKAL — NADIN AMIZAH") WITH LOCAL MP3 & WEB AUDIO SYNTH
+    ========================================================================= */
+    const audioEl = document.getElementById('kekalAudioElement');
+    const seekBar = document.getElementById('audioSeekBar');
+    const currentTimeEl = document.getElementById('audioCurrentTime');
+    const totalTimeEl = document.getElementById('audioTotalTime');
+    const audioBtnLabel = document.getElementById('audioBtnLabel');
+    const audioPlayIcon = document.getElementById('audioPlayIcon');
+    const audioModeBadge = document.getElementById('audioModeBadge');
+    const vinylRecord = document.getElementById('vinylRecord');
+
+    let isPlayingAudio = false;
+    let isSynthMode = false;
+    let synthCtx = null;
+    let synthInterval = null;
+    let synthTimerInterval = null;
+    let synthElapsed = 0;
+    const DEFAULT_DURATION_SEC = 252; // 04:12
+
+    function formatDuration(sec) {
+      if (!isFinite(sec) || sec < 0) return '00:00';
+      const mins = Math.floor(sec / 60);
+      const secs = Math.floor(sec % 60);
+      return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    }
+
+    function updateAudioUI(playing) {
+      isPlayingAudio = playing;
+      if (playing) {
+        audioBtnLabel.textContent = 'Jeda Lagu';
+        audioPlayIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+        vinylRecord.classList.remove('vinyl-paused');
+      } else {
+        audioBtnLabel.textContent = 'Putar Lagu';
+        audioPlayIcon.innerHTML = '<polygon points="6,4 20,12 6,20"/>';
+        vinylRecord.classList.add('vinyl-paused');
+      }
+    }
+
+    function startSynthPiano() {
+      isSynthMode = true;
+      audioModeBadge.textContent = 'SYNTH PIANO';
+      totalTimeEl.textContent = formatDuration(DEFAULT_DURATION_SEC);
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!synthCtx) synthCtx = new AudioCtx();
+      if (synthCtx.state === 'suspended') synthCtx.resume();
+
+      // Gentle Nadin Amizah inspired waltz arpeggio (Fmaj7 -> Em7 -> Dm7 -> Cmaj7)
+      const chords = [
+        [174.61, 220.00, 261.63, 329.63],
+        [164.81, 196.00, 246.94, 293.66],
+        [146.83, 174.61, 220.00, 261.63],
+        [130.81, 164.81, 196.00, 246.94]
+      ];
+      let step = 0;
+
+      function triggerNote(freq, dur) {
+        if (!synthCtx) return;
+        const now = synthCtx.currentTime;
+        const osc = synthCtx.createOscillator();
+        const gain = synthCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(gain);
+        gain.connect(synthCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
+
+      clearInterval(synthInterval);
+      clearInterval(synthTimerInterval);
+
+      triggerNote(chords[0][0], 1.8);
+      synthInterval = setInterval(() => {
+        const chord = chords[Math.floor(step / 4) % chords.length];
+        const freq = chord[step % chord.length];
+        triggerNote(freq, 1.5);
+        step++;
+      }, 650);
+
+      synthTimerInterval = setInterval(() => {
+        synthElapsed = (synthElapsed + 1) % DEFAULT_DURATION_SEC;
+        currentTimeEl.textContent = formatDuration(synthElapsed);
+        seekBar.value = Math.round((synthElapsed / DEFAULT_DURATION_SEC) * 100);
+      }, 1000);
+
+      updateAudioUI(true);
+    }
+
+    function stopSynthPiano() {
+      clearInterval(synthInterval);
+      clearInterval(synthTimerInterval);
+      synthInterval = null;
+      synthTimerInterval = null;
+    }
+
+    function startAudioPlayback() {
+      if (isSynthMode) {
+        startSynthPiano();
+        return;
+      }
+
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            audioModeBadge.textContent = 'KEKAL.MP3';
+            updateAudioUI(true);
+          })
+          .catch(() => {
+            startSynthPiano();
+          });
+      }
+    }
+
+    function pauseAudioPlayback() {
+      if (isSynthMode) {
+        stopSynthPiano();
+      } else {
+        audioEl.pause();
+      }
+      updateAudioUI(false);
+    }
+
+    function toggleAudioPlayback() {
+      if (isPlayingAudio) {
+        pauseAudioPlayback();
+      } else {
+        startAudioPlayback();
+      }
+    }
+
+    audioEl.addEventListener('loadedmetadata', () => {
+      if (isFinite(audioEl.duration)) {
+        totalTimeEl.textContent = formatDuration(audioEl.duration);
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (!isSynthMode && isFinite(audioEl.duration) && audioEl.duration > 0) {
+        currentTimeEl.textContent = formatDuration(audioEl.currentTime);
+        seekBar.value = Math.round((audioEl.currentTime / audioEl.duration) * 100);
+      }
+    });
+
+    audioEl.addEventListener('error', () => {
+      if (isPlayingAudio && !isSynthMode) {
+        startSynthPiano();
+      }
+    });
+
+    seekBar.addEventListener('input', () => {
+      const ratio = parseFloat(seekBar.value) / 100;
+      if (isSynthMode) {
+        synthElapsed = ratio * DEFAULT_DURATION_SEC;
+        currentTimeEl.textContent = formatDuration(synthElapsed);
+      } else if (audioEl.duration) {
+        audioEl.currentTime = ratio * audioEl.duration;
+      }
+    });
+
+    /* =========================================================================
+       3. LIGHTBOX MODAL FOR 4 PHOTO MEMORIES
+    ========================================================================= */
+    const photoGalleryItems = [
+      {
+        src: 'foto1.jpg',
+        fallback: 'https://placehold.co/800x800/F3E7DC/2B1E1B?text=FOTO+01+TASYA',
+        title: 'Empat Ekspresi Manis Berhijab Putih',
+        caption: 'Empat ekspresi manis berhijab putih dengan senyum hangat yang selalu menyenangkan untuk dilihat kembali.'
+      },
+      {
+        src: 'foto2.jpg',
+        fallback: 'https://placehold.co/800x800/F3E7DC/2B1E1B?text=FOTO+02+TASYA',
+        title: 'Pose Ceria di Tengah Latar Ledakan',
+        caption: 'Pose santai dan penuh canda di tengah efek latar ledakan dramatis yang menggambarkan sisi ceria dirimu.'
+      },
+      {
+        src: 'foto3.jpg',
+        fallback: 'https://placehold.co/800x800/F3E7DC/2B1E1B?text=FOTO+03+TASYA',
+        title: 'Ekspresi Lucu Apa Adanya',
+        caption: 'Momen close-up ekspresi lucu apa adanya yang selalu berhasil mencairkan suasana di sekitar.'
+      },
+      {
+        src: 'foto4.jpg',
+        fallback: 'https://placehold.co/800x800/F3E7DC/2B1E1B?text=FOTO+04+TASYA',
+        title: 'Pose Dua Jari Penuh Semangat',
+        caption: 'Pose dua jari penuh semangat menyambut babak usia baru bersama orang-orang tersayang.'
+      }
+    ];
+
+    let activePhotoIndex = 0;
+
+    function openLightbox(index) {
+      activePhotoIndex = index;
+      renderLightboxContent();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function stepLightbox(delta) {
+      activePhotoIndex = (activePhotoIndex + delta + photoGalleryItems.length) % photoGalleryItems.length;
+      renderLightboxContent();
+    }
+
+    function renderLightboxContent() {
+      const item = photoGalleryItems[activePhotoIndex];
+      const imgEl = document.getElementById('lightboxPhoto');
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = item.fallback;
+      };
+      imgEl.src = item.src;
+      imgEl.alt = item.title;
+
+      document.getElementById('lightboxIndexLabel').textContent =
+        'FOTO 0' + (activePhotoIndex + 1) + ' / 04 • ARSIP KENANGAN';
+      document.getElementById('lightboxHeading').textContent = item.title;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightboxModal');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    /* =========================================================================
+       4. MESSAGE CARDS ACCORDION & LOCALSTORAGE WISH BOX
+    ========================================================================= */
+    function toggleMessageCard(btn) {
+      const card = btn.closest('.message-card');
+      const isOpen = card.classList.toggle('is-open');
+      const label = btn.querySelector('.msg-toggle-label');
+      label.textContent = isOpen ? 'Tutup Pesan' : 'Buka Pesan';
+    }
+
+    const WISH_STORAGE_KEY = 'tasya_birthday_wishes_v3';
+    const defaultWishList = [
+      {
+        text: 'Tumbuh berkembang lah kamu dengan orang yang kamu cintai.',
+        tag: 'Doa Utama'
+      }
+    ];
+
+    function loadWishList() {
+      try {
+        const raw = localStorage.getItem(WISH_STORAGE_KEY);
+        if (!raw) return defaultWishList;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : defaultWishList;
+      } catch (e) {
+        return defaultWishList;
+      }
+    }
+
+    function renderWishList() {
+      const wishes = loadWishList();
+      const container = document.getElementById('wishItemsContainer');
+      const counter = document.getElementById('wishCounterBadge');
+      counter.textContent = wishes.length + ' Harapan';
+
+      container.innerHTML = wishes
+        .map(
+          (w) => `
+          <div class="p-3 rounded-[8px] bg-canvas border border-rule">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-crimson mb-1">${w.tag}</span>
+            <p class="text-xs sm:text-sm text-ink leading-relaxed">${w.text}</p>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    document.getElementById('wishBoxForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const textarea = document.getElementById('wishTextarea');
+      const text = textarea.value.trim();
+      if (!text) return;
+
+      const wishes = loadWishList();
+      wishes.unshift({
+        text: text.replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+        tag: 'Harapan Baru'
+      });
+
+      try {
+        localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(wishes));
+      } catch (err) {
+        // Fallback if storage is restricted
+      }
+
+      textarea.value = '';
+      renderWishList();
+    });
+
+    renderWishList();
+  </script>
+</body>
+</html>
